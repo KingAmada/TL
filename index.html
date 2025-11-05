@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tree of Life: The Eighth World Wonder — By Amada Realty</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.js"></script>
+    <style>
+        :root {
+            /* Default Fallback Theme: Bronze & Emerald */
+            --gold: #C9A64E;
+            --pale-gold: #E6D08A;
+            --dark-gold: #8D7433;
+            --bg-dark-grey: #0A1F1B;
+            --bg-gradient-1: #0A1F1B;
+            --bg-gradient-2: #0F2823;
+            --card-bg: #12201C;
+            --sidebar-bg: #0E1A17;
+            --text-primary: #E2C8A3;
+            --text-secondary: #A78B71;
+            --border-gray: #22332D;
+        }
+        /* Theme 1: Bronze & Emerald */
+        body[data-theme="bronze"] {
+            --gold: #C9A64E;
+            --pale-gold: #E6D08A;
+            --dark-gold: #8D7433;
+            --bg-dark-grey: #0A1F1B;
+            --bg-gradient-1: #0A1F1B;
+            --bg-gradient-2: #0F2823;
+            --card-bg: #12201C;
+            --sidebar-bg: #0E1A17;
+            --text-primary: #E2C8A3;
+            --text-secondary: #A78B71;
+            --border-gray: #22332D;
+        }
+        /* Theme 2: White & Luxury Black (Light Theme) */
+        body[data-theme="white-black"] {
+            --gold: #000000;
+            --pale-gold: #333333;
+            --dark-gold: #1a1a1a;
+            --bg-dark-grey: #FFFFFF;
+            --bg-gradient-1: #F8F9FA;
+            --bg-gradient-2: #E9ECEF;
+            --card-bg: #FDFDFD;
+            --sidebar-bg: #F0F2F5;
+            --text-primary: #000000;
+            --text-secondary: #555555;
+            --border-gray: #DEE2E6;
+        }
+        /* Theme 3: Rose Gold & Pearl (Light Theme) */
+        body[data-theme="rosegold"] {
+            --gold: #B76E79; /* Rose Gold */
+            --pale-gold: #FBEAEB; /* Pale Pink Highlight */
+            --dark-gold: #9F545E; /* Deeper Rose */
+            --bg-dark-grey: #FDF6F0; /* Off-white background */
+            --bg-gradient-1: #FDF6F0;
+            --bg-gradient-2: #F5EBE0;
+            --card-bg: #F9F3EE; /* Light card background */
+            --sidebar-bg: #EAE0D5; /* Light taupe sidebar */
+            --text-primary: #4A2A2A; /* Dark text for readability */
+            --text-secondary: #8A6E6E; /* Muted dark text */
+            --border-gray: #D1C3BA; /* Light border */
+        }
+        /* Theme 4: Crystal White & Bronze (Light Theme) */
+        body[data-theme="crystal-white"] {
+            --gold: #B9936C; /* Metallic Foil Bronze */
+            --pale-gold: #D7BFA4; /* Lighter Bronze */
+            --dark-gold: #8A6B4C; /* Darker Bronze */
+            --bg-dark-grey: #FFFFFF; /* White background */
+            --bg-gradient-1: #F8F9FA;
+            --bg-gradient-2: #E9ECEF;
+            --card-bg: #FDFDFD;
+            --sidebar-bg: #F0F2F5;
+            --text-primary: #212529; /* Dark text */
+            --text-secondary: #6C757D; /* Muted gray text */
+            --border-gray: #DEE2E6; /* Light border */
+        }
+        @keyframes text-shine {
+            0% { background-position: 200% center; }
+            100% { background-position: -200% center; }
+        }
+        .animated-gold-text {
+            background: linear-gradient(
+                to right,
+                var(--dark-gold) 20%,
+                var(--pale-gold) 40%,
+                var(--pale-gold) 60%,
+                var(--dark-gold) 80%
+            );
+            background-size: 200% auto;
+            color: #000;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: text-shine 4s linear infinite;
+  display: inline-block; /* create a box we control */
+  padding: 0 .18em; /* extend paint area so overhangs are covered */
+  letter-spacing: 0; /* avoid pushing the last glyph out of the box */
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+            letter-spacing: 0.02em;
+            transition: color 0.5s, background-color 0.5s;
+            background: linear-gradient(135deg, var(--bg-gradient-1), var(--bg-gradient-2), var(--bg-gradient-1));
+            background-size: 400% 400%;
+            animation: animated-gradient 30s ease infinite;
+        }
+        @keyframes animated-gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            z-index: -2;
+        }
+        h1, h2, h3, h4, .font-serif {
+            font-family: 'Cormorant Garamond', serif;
+            letter-spacing: 0.025em;
+        }
+        .nav-link {
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            border-left: 2px solid transparent;
+            color: var(--text-secondary);
+        }
+        .nav-link.active {
+            background-color: var(--card-bg);
+            border-left-color: var(--gold);
+            color: var(--gold);
+            transform: translateX(5px);
+        }
+        .nav-link:hover {
+            background-color: var(--border-gray);
+            color: var(--text-primary);
+        }
+        .nav-icon { width: 20px; height: 20px; margin-right: 1.25rem; stroke: var(--text-secondary); transition: all 0.3s; }
+        .nav-link:hover .nav-icon, .nav-link.active .nav-icon { stroke: var(--gold); transform: translateY(-2px); }
+     
+        .content-section {
+            animation: fadeIn 1.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: absolute;
+            inset: 0;
+            overflow-y: auto;
+        }
+        .content-section:not(.active) {
+            display: none;
+        }
+        .content-section::-webkit-scrollbar { display: none; }
+        .content-section { -ms-overflow-style: none; scrollbar-width: none; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .content-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-gray);
+            border-radius: 8px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            transition: all 0.3s ease-in-out;
+        }
+        .content-card:hover {
+             border-color: var(--gold);
+             transform: translateY(-5px) scale(1.02);
+             box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5);
+        }
+     
+        .btn-gold {
+            background-color: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+            transition: all 0.4s ease;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .btn-gold:after {
+            content: '';
+            position: absolute;
+            display: block;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 100%;
+            background: var(--gold);
+            transition: width .4s ease-in-out;
+            z-index: -1;
+        }
+        .btn-gold:hover {
+            color: var(--bg-dark-grey);
+            box-shadow: 0 0 25px var(--gold);
+            transform: translateY(-2px);
+        }
+        body[data-theme="rosegold"] .btn-gold:hover,
+        body[data-theme="crystal-white"] .btn-gold:hover,
+        body[data-theme="white-black"] .btn-gold:hover { color: #fff; }
+        .btn-gold:hover:after { width: 100%; }
+        .btn-gold:disabled {
+            border-color: var(--text-secondary);
+            color: var(--text-secondary);
+            cursor: not-allowed;
+            background-color: transparent !important;
+        }
+        .btn-gold:disabled:after { display: none; }
+        .btn-gold:disabled:hover {
+            color: var(--text-secondary);
+            box-shadow: none;
+            transform: none;
+        }
+
+        .scroll-fade { opacity: 0; transition: opacity 1.2s, transform 1.2s; transition-timing-function: cubic-bezier(0.165, 0.84, 0.44, 1); transform: translateY(40px); }
+        .scroll-fade.visible { opacity: 1; transform: translateY(0); }
+        .form-input {
+            background-color: var(--sidebar-bg);
+            border: 1px solid var(--border-gray);
+            color: var(--text-primary);
+            border-radius: 4px;
+            padding: 0.75rem 1rem;
+            width: 100%;
+            transition: all 0.4s;
+            font-family: 'Poppins', sans-serif;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: var(--gold);
+            background-color: var(--card-bg);
+        }
+     
+        #platform-explorer-list .platform-item {
+            cursor: pointer;
+            transition: all 0.4s ease;
+            border-left: 3px solid var(--border-gray);
+            color: var(--text-secondary);
+        }
+        #platform-explorer-list .platform-item:hover {
+            background-color: var(--bg-dark-grey);
+            color: var(--text-primary);
+        }
+        #platform-explorer-list .platform-item.active {
+            background-color: var(--bg-dark-grey);
+            border-left-color: var(--gold);
+            color: var(--gold);
+            transform: scale(1.02);
+        }
+        .image-container {
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .image-container img {
+            transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+            filter: grayscale(50%) contrast(110%);
+        }
+        .image-container:hover img {
+            transform: scale(1.05);
+            filter: grayscale(0%) contrast(100%);
+        }
+        #code {
+            position: relative;
+            background: none;
+        }
+        #code video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+        #code::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-dark-grey);
+            opacity: 0.8;
+            z-index: 1;
+            transition: background-color 0.5s;
+        }
+        #code > * {
+            position: relative;
+            z-index: 2;
+        }
+        #preloader {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+            background: var(--bg-dark-grey);
+            transition: opacity 0.5s ease;
+        }
+        #preloader .spinner {
+            width: 64px;
+            height: 64px;
+            border: 4px solid transparent;
+            border-top-color: var(--gold);
+            border-right-color: var(--gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        #form-success-message {
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        #form-success-message.visible {
+            opacity: 1;
+        }
+        aside {
+            scrollbar-width: thin;
+            scrollbar-color: var(--gold) var(--sidebar-bg);
+        }
+        aside::-webkit-scrollbar {
+            width: 8px;
+        }
+        aside::-webkit-scrollbar-track {
+            background: var(--sidebar-bg);
+        }
+        aside::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 4px;
+        }
+        .vote-bar-container { background-color: var(--border-gray); border-radius: 4px; overflow: hidden; height: 10px; width: 100%; }
+        .vote-bar { background-color: var(--gold); height: 100%; width: 0%; transition: width 0.8s cubic-bezier(0.25, 1, 0.5, 1); }
+    </style>
+</head>
+<body class="antialiased text-lg" data-theme="bronze">
+    <div id="preloader">
+        <div class="spinner"></div>
+    </div>
+    <canvas id="stars-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;"></canvas>
+ 
+    <div class="flex flex-col md:flex-row h-screen overflow-hidden">
+        <aside class="w-full md:w-96 p-10 border-r flex-shrink-0 z-10 overflow-y-auto flex flex-col" style="background-color: var(--sidebar-bg); border-color: var(--border-gray); transition: background-color 0.5s;">
+            <div class="text-left mb-6">
+                <h1 class="text-4xl font-bold animated-gold-text leading-tight font-serif">Tree of Life</h1>
+                <p class="text-xl font-serif mt-1" style="color: var(--text-secondary);">By Amada Realty</p>
+            </div>
+            <nav class="space-y-0" id="navigation">
+                <a href="#code" class="nav-link active flex items-center p-4 rounded-md font-medium"><svg class="nav-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 3v18m-6-6h12m-9-6h6"></path></svg> The Tree of Life</a>
+                <a href="#vision" class="nav-link flex items-center p-4 rounded-md font-medium"><svg class="nav-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"></path></svg> The Eighth Wonder</a>
+                <a href="#records" class="nav-link flex items-center p-4 rounded-md font-medium"><svg class="nav-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"></path></svg> World Records</a>
+                <a href="#blueprint" class="nav-link flex items-center p-4 rounded-md font-medium"><svg class="nav-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><path d="M5 3v18h14V3M5 8h14m-7 13v-5"></path></svg> The Vertical Realm</a>
+                <a href="#crown" class="nav-link flex items-center p-4 rounded-md font-medium"><svg class="nav-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><path d="M5 16L3 5l5.5 5L12 3l3.5 7L21 5l-2 11H5z"></path></svg> The Crown Jewel</a>
+                <a href="#amenities" class="nav-link flex items-center p-4 rounded-md font-medium"><svg class="nav-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg> Amenities</a>
+                <a href="#citadel" class="nav-link flex items-center p-4 rounded-md font-medium"><svg class="nav-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg> The Citadel</a>
+                <a href="#heartbeat" class="nav-link flex items-center p-4 rounded-md font-medium"><svg class="nav-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001.51 1H15a1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"></path></svg> The Heartbeat</a>
+                <a href="#ark" class="nav-link flex items-center p-4 rounded-md font-medium"><svg class="nav-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"></path></svg> The New Ark</a>
+                <a href="#financials" class="nav-link flex items-center p-4 rounded-md font-medium"><svg class="nav-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 3v18h18m-4-4l-4-4-4 4-4-4"></path></svg> The Economic Mandate</a>
+                <a href="#location" class="nav-link flex items-center p-4 rounded-md font-medium"><svg class="nav-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="4"></circle><line x1="22" x2="18" y1="12" y2="12"></line><line x1="6" x2="2" y1="12" y2="12"></line><line x1="12" x2="12" y1="2" y2="6"></line><line x1="12" x2="12" y1="18" y2="22"></line></svg> The Global Search</a>
+                <a href="#partnership" class="nav-link flex items-center p-4 rounded-md font-medium"><svg class="nav-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg> The Final Conclave</a>
+            </nav>
+            <div class="mt-auto pt-10">
+                <button id="theme-switcher" class="flex items-center justify-center w-full p-3 rounded-md text-sm hover:bg-white/5" style="color: var(--text-secondary); border: 1px solid var(--border-gray); transition: all 0.3s;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mr-3"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                    <span id="theme-name">Bronze & Emerald</span>
+                </button>
+            </div>
+        </aside>
+        <main class="flex-1 flex flex-col overflow-hidden">
+            <div class="flex-1 relative">
+                <section id="code" class="content-section active p-8 sm:p-12 md:p-24 h-full flex flex-col items-center justify-center relative text-center">
+                    <video autoplay loop muted playsinline id="bg-video">
+                        <source src="https://assets.mixkit.co/videos/preview/mixkit-daytime-city-traffic-on-a-bridge-4318-large.mp4" type="video/mp4">
+                    </video>
+                    <div class="w-full max-w-screen-xl mx-auto">
+                        <h1 class="text-7xl md:text-8xl font-bold animated-gold-text mb-4 scroll-fade font-serif leading-tight">The Tree of Life</h1>
+                        <p class="text-3xl max-w-xl mx-auto mb-8 scroll-fade" style="transition-delay: 200ms; color: var(--text-secondary);">The Next Human Frontier</p>
+                    </div>
+                     <div class="mt-20 md:mt-32 scroll-fade" style="transition-delay: 700ms;">
+                        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-10 text-center max-w-screen-xl mx-auto">
+                            <div><p class="text-4xl md:text-5xl font-bold animated-gold-text">&lt;$50B</p><p class="text-base md:text-lg font-serif mt-2" style="color: var(--text-secondary);">Development Cost</p></div>
+                            <div><p class="text-4xl md:text-5xl font-bold animated-gold-text">$190B+</p><p class="text-base md:text-lg font-serif mt-2" style="color: var(--text-secondary);">Development Value</p></div>
+                            <div><p class="text-4xl md:text-5xl font-bold animated-gold-text">1,560+</p><p class="text-base md:text-lg font-serif mt-2" style="color: var(--text-secondary);">Luxury Apartments</p></div>
+                            <div><p class="text-4xl md:text-5xl font-bold animated-gold-text">836+</p><p class="text-base md:text-lg font-serif mt-2" style="color: var(--text-secondary);">Luxury Custom Houses</p></div>
+                            <div><p class="text-4xl md:text-5xl font-bold animated-gold-text">12+</p><p class="text-base md:text-lg font-serif mt-2" style="color: var(--text-secondary);">World Records Pending</p></div>
+                        </div>
+                    </div>
+                </section>
+                <section id="vision" class="content-section p-8 sm:p-12 md:p-24">
+                    <h2 class="text-6xl font-bold animated-gold-text mb-8 scroll-fade font-serif">The Eighth Wonder of the World</h2>
+                     <p class="text-2xl text-primary mb-6 max-w-5xl scroll-fade leading-relaxed font-semibold">The future is not a place you arrive at. It is a reality you command. For the few who have transcended wealth and influence, there is only one frontier left: Permanence.</p>
+                    <p class="text-xl text-primary mb-12 max-w-5xl scroll-fade leading-relaxed" style="color: var(--text-secondary);">History is defined by its great works. The Pyramids. The Great Wall. And now, the Tree of Life. Amada Realty is not constructing a building; we are erecting a civilizational cornerstone. A vertical city that is both the pinnacle of luxury and the ultimate sanctuary. Its design, encoded with the cosmic resonance of 3-6-9, makes it more than an icon—it is a legacy. A declaration of humanity's will to not only survive the future, but to master it.</p>
+                 
+                    <div class="mb-12 scroll-fade image-container">
+                        <img src="https://images.pexels.com/photos/220769/pexels-photo-220769.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" onerror="this.onerror=null;this.src='https://placehold.co/1200x500/0A1F1B/E2C8A3?text=A+Tree+Rooted+in+the+Earth';" alt="A futuristic, organic-looking architectural structure" class="w-full h-auto object-cover">
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 scroll-fade">
+                        <div class="content-card p-8"><p class="text-4xl font-bold animated-gold-text">369M</p><p class="text-md font-medium mt-2" style="color: var(--text-secondary);">Magic Number in Height</p></div>
+                        <div class="content-card p-8"><p class="text-4xl font-bold animated-gold-text">369M</p><p class="text-md font-medium mt-2" style="color: var(--text-secondary);">Platform Diameter</p></div>
+                        <div class="content-card p-8"><p class="text-4xl font-bold animated-gold-text">169M</p><p class="text-md font-medium mt-2" style="color: var(--text-secondary);">Core Diameter</p></div>
+                        <div class="content-card p-8"><p class="text-4xl font-bold animated-gold-text">42</p><p class="text-md font-medium mt-2" style="color: var(--text-secondary);">Guide to the Galaxy</p></div>
+                    </div>
+                </section>
+                <section id="records" class="content-section p-8 sm:p-12 md:p-24">
+                    <h2 class="text-6xl font-bold animated-gold-text mb-8 scroll-fade font-serif">A Legacy in the Making</h2>
+                    <p class="text-xl mb-12 max-w-5xl scroll-fade leading-relaxed" style="color: var(--text-primary);">The Tree of Life is not merely designed to be an icon, but a structure that fundamentally redefines the parameters of what is possible. Its construction targets numerous world records, each a testament to its unparalleled ambition and engineering prowess.</p>
+                    <div class="content-card p-8 md:p-12 scroll-fade">
+                        <h3 class="text-4xl font-serif font-bold animated-gold-text mb-6 text-center">Pending World-Record Accolades</h3>
+                        <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6 text-left text-lg list-disc list-inside" style="color: var(--text-secondary);">
+                            <li>Most stacked inhabited platforms in one building – 15 decks.</li>
+                            <li>Largest elevated lagoon/pool – target ≥45,000–60,000 m² water surface.</li>
+                            <li>Highest large-capacity outdoor lagoon – water surface ≥300 m above grade.</li>
+                            <li>Highest outdoor stadium – 20,000 seats at 345–369 m.</li>
+                            <li>Longest continuous vehicular spiral ramp inside a building – ≈6.5 km single-lane length.</li>
+                            <li>Most rotating luxury villas in a single building – 42 units on P15.</li>
+                            <li>Largest inhabited cantilever ring per level – occupied ring Ø 369 m.</li>
+                            <li>Highest concentration of mixed uses in one tower – ≥10 distinct program types.</li>
+                            <li>Largest vertical hydroponic/controlled-environment farm inside a building – target ≥20,000 m².</li>
+                            <li>Largest ring-type tuned mass damper – canopy-integrated with circumference of ~785 m.</li>
+                            <li>Highest number of heavy vehicle elevators in one building – 6 (≥3,000 kg each).</li>
+                            <li>Greatest sheltering capacity within a mixed-use tower – ≥100,000 people.</li>
+                        </ul>
+                    </div>
+                </section>
+                <section id="blueprint" class="content-section p-8 sm:p-12 md:p-24">
+                    <h2 class="text-6xl font-bold animated-gold-text mb-8 scroll-fade font-serif">The Vertical Realm</h2>
+                    <p class="text-xl mb-12 max-w-5xl scroll-fade leading-relaxed" style="color: var(--text-primary);">A city that is above and beyond. Fifteen distinct platforms, each a 369-meter diameter territory, stack to form a multi-layered civilization. From the marina at its base to the corporate headquarters in its mid-levels and the exclusive heavens in the sky, every aspect of life is reimagined and elevated.</p>
+                    <div class="flex flex-col lg:flex-row gap-8 scroll-fade content-card p-8">
+                        <div class="w-full lg:w-2/5"><h3 class="text-3xl font-serif font-bold animated-gold-text mb-6">Platform Explorer</h3><div id="platform-explorer-list" class="space-y-2"></div></div>
+                        <div class="w-full lg:w-3/5 p-8 rounded-md min-h-[400px]" style="background-color: var(--sidebar-bg);"><div id="platform-details"></div></div>
+                    </div>
+                </section>
+                <section id="crown" class="content-section p-8 sm:p-12 md:p-24">
+                    <h2 class="text-6xl font-bold animated-gold-text mb-8 scroll-fade font-serif">The Crown Jewel</h2>
+                    <p class="text-xl mb-12 max-w-5xl scroll-fade leading-relaxed" style="color: var(--text-primary);">The apex of the Tree of Life is its most exclusive feature—a multi-level crown that hosts the world's most elite residences and a breathtaking global stage, creating an unparalleled fusion of private sovereignty and global spectacle.</p>
+                    <div class="space-y-16">
+                        <div class="scroll-fade">
+                            <div class="image-container mb-6">
+                                <img src="https://images.pexels.com/photos/1643383/pexels-photo-1643383.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" onerror="this.onerror=null;this.src='https://placehold.co/1200x600/1E1E1E/FFD700?text=The+Throne';" class="w-full h-auto object-cover" alt="An ultra-modern luxury villa with a rotating platform, infinity pool, and lush garden, suspended high in the sky with panoramic city views below.">
+                            </div>
+                            <h3 class="text-4xl font-serif font-bold animated-gold-text">The Throne that Seats 42</h3>
+                            <p class="text-lg mt-4 leading-relaxed" style="color: var(--text-secondary);">Forty-two private heavens, perpetually turning to command a 360-degree view of the world they have mastered. They command the climate at their will to snow in July, Rain Autumn by December. This is where the chosen will reside, and where the world will look up in awe.</p>
+                        </div>
+                        <div class="scroll-fade">
+                            <div class="image-container mb-6">
+                               <img src="https://images.pexels.com/photos/830891/pexels-photo-830891.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" onerror="this.onerror=null;this.src='https://placehold.co/1200x600/0B132B/A8D5E2?text=The+Coliseum';" class="w-full h-auto object-cover" alt="A breathtaking open-air stadium at the pinnacle of a skyscraper, with a translucent canopy, 20,000 glowing seats, and a view of the clouds and city far below.">
+                            </div>
+                            <h3 class="text-4xl font-serif font-bold animated-gold-text">The Coliseum of the Sky</h3>
+                            <p class="text-lg mt-4 leading-relaxed" style="color: var(--text-secondary);">Above it all, a 20,000-seat arena for global spectacle. Crowning the structure is a lightweight canopy hiding a ring-shaped Tuned Mass Damper, an engineering marvel to ensure absolute stability for the world stage.</p>
+                        </div>
+                    </div>
+                </section>
+                <section id="amenities" class="content-section p-8 sm:p-12 md:p-24">
+                    <h2 class="text-6xl font-bold animated-gold-text mb-8 scroll-fade font-serif">A World of Unrivaled Amenities</h2>
+                    <p class="text-xl mb-12 max-w-5xl scroll-fade leading-relaxed" style="color: var(--text-primary);">Life within the Tree of Life is curated to exceed every expectation. Every convenience, luxury, and necessity is not just available but elevated to an art form, creating a seamless and extraordinary living experience entirely contained within a single, sovereign structure.</p>
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 scroll-fade">
+                        <div class="content-card p-6 text-center"><h4 class="text-2xl font-bold animated-gold-text mb-3 font-serif">Sky Stadium</h4><p style="color: var(--text-secondary);">A 20,000-seat global stage.</p></div>
+                        <div class="content-card p-6 text-center"><h4 class="text-2xl font-bold animated-gold-text mb-3 font-serif">Elevated Beach</h4><p style="color: var(--text-secondary);">A sandy shore and lagoon in the clouds.</p></div>
+                        <div class="content-card p-6 text-center"><h4 class="text-2xl font-bold animated-gold-text mb-3 font-serif">Luxury Hotels</h4><p style="color: var(--text-secondary);">World-class hospitality and service.</p></div>
+                        <div class="content-card p-6 text-center"><h4 class="text-2xl font-bold animated-gold-text mb-3 font-serif">Grand Malls</h4><p style="color: var(--text-secondary);">Flagship retail and fine dining.</p></div>
+                        <div class="content-card p-6 text-center"><h4 class="text-2xl font-bold animated-gold-text mb-3 font-serif">AI Schools</h4><p style="color: var(--text-secondary);">Next-generation education campuses.</p></div>
+                        <div class="content-card p-6 text-center"><h4 class="text-2xl font-bold animated-gold-text mb-3 font-serif">Sky Parks</h4><p style="color: var(--text-secondary);">Lush, sprawling gardens and lawns.</p></div>
+                        <div class="content-card p-6 text-center"><h4 class="text-2xl font-bold animated-gold-text mb-3 font-serif">Wellness Centers</h4><p style="color: var(--text-secondary);">State-of-the-art gyms and spas.</p></div>
+                        <div class="content-card p-6 text-center"><h4 class="text-2xl font-bold animated-gold-text mb-3 font-serif">Exclusive Lounges</h4><p style="color: var(--text-secondary);">Private spaces for residents and guests.</p></div>
+                        <div class="content-card p-6 text-center"><h4 class="text-2xl font-bold animated-gold-text mb-3 font-serif">Corporate Hubs</h4><p style="color: var(--text-secondary);">Prestige global office addresses.</p></div>
+                        <div class="content-card p-6 text-center"><h4 class="text-2xl font-bold animated-gold-text mb-3 font-serif">Private Cinemas</h4><p style="color: var(--text-secondary);">Immersive entertainment experiences.</p></div>
+                        <div class="content-card p-6 text-center"><h4 class="text-2xl font-bold animated-gold-text mb-3 font-serif">Sky Golf</h4><p style="color: var(--text-secondary);">Exclusive high-altitude golf course.</p></div>
+                        <div class="content-card p-6 text-center"><h4 class="text-2xl font-bold animated-gold-text mb-3 font-serif">Vehicular Lifts</h4><p style="color: var(--text-secondary);">Private elevators direct to your garage.</p></div>
+                        <div class="content-card p-6 text-center col-span-2 md:col-span-1 lg:col-span-2"><h4 class="text-2xl font-bold animated-gold-text mb-3 font-serif">Helipads</h4><p style="color: var(--text-secondary);">Seamless arrivals and departures.</p></div>
+                    </div>
+                </section>
+                <section id="citadel" class="content-section p-8 sm:p-12 md:p-24">
+                    <h2 class="text-6xl font-bold animated-gold-text mb-8 scroll-fade font-serif">The Citadel of Civilization</h2>
+                    <p class="text-xl mb-12 max-w-5xl scroll-fade leading-relaxed" style="color: var(--text-primary);">The Tree of Life is engineered beyond luxury, for permanence. It is a modern-day citadel, a hardened sanctuary designed to render global threats irrelevant—from climate catastrophe and seismic upheaval to societal collapse and military aggression. This will be humanity's last bastion and its brightest beacon.</p>
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-16">
+                        <div class="content-card p-8 scroll-fade"><h3 class="text-3xl font-serif font-bold animated-gold-text mb-4">Military-Grade Protection</h3><ul class="text-left space-y-3" style="color: var(--text-secondary);"><li>🛡️ Anti-missile intercept systems.</li><li>💣 UHPC shell withstands rocket, bomb, and direct impacts.</li><li>🔥 Blast-resistant core with fire-proof safe corridors.</li><li>👮‍♂️ Elite, highly-trained security personnel.</li></ul></div>
+                        <div class="content-card p-8 scroll-fade" style="transition-delay: 200ms;"><h3 class="text-3xl font-serif font-bold animated-gold-text mb-4">Absolute Survivability</h3><ul class="text-left space-y-3" style="color: var(--text-secondary);"><li>☢️ Independent, nuclear-safe microgrid.</li><li>💧 Water security from four independent river sources.</li><li>🌱 On-site food production via hydroponics & greenhouses.</li><li>🚑 Sheltering capacity for up to 100,000 people.</li></ul></div>
+                        <div class="content-card p-8 scroll-fade" style="transition-delay: 400ms;"><h3 class="text-3xl font-serif font-bold animated-gold-text mb-4">Natural Disasters Tamed</h3><ul class="text-left space-y-3" style="color: var(--text-secondary);"><li>🌍 Resilient to Earthquakes</li><li>🌀 Resilient to Hurricanes</li><li>🌬️ Resilient to High Winds</li><li>🌪️ Resilient to Tornados</li></ul></div>
+                    </div>
+                </section>
+                <section id="heartbeat" class="content-section p-8 sm:p-12 md:p-24">
+                    <h2 class="text-6xl font-bold animated-gold-text mb-8 scroll-fade font-serif">The Heartbeat of a New World</h2>
+                    <p class="text-xl mb-12 max-w-5xl scroll-fade leading-relaxed" style="color: var(--text-primary);">True sovereignty requires absolute autonomy. The Tree of Life is powered by its own private star—a micro-nuclear core ensuring limitless energy. It drinks from its own rivers, breathes its own air, and protects its data within a quantum-encrypted fortress. It is a living, breathing organism, completely independent of the fragile systems of the old world. It is built to last forever.</p>
+                     <div class="scroll-fade image-container mt-16">
+                        <img src="https://images.pexels.com/photos/3225517/pexels-photo-3225517.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" onerror="this.onerror=null;this.src='https://placehold.co/1200x600/4A2A2A/F5EBE0?text=The+Heartbeat';" alt="Abstract image representing a powerful, glowing energy core" class="w-full h-auto object-cover">
+                    </div>
+                </section>
+             
+                <section id="ark" class="content-section p-8 sm:p-12 md:p-24">
+                        <h2 class="text-6xl font-bold animated-gold-text mb-8 scroll-fade font-serif">The New Ark</h2>
+                        <p class="text-xl mb-12 max-w-5xl scroll-fade leading-relaxed" style="color: var(--text-primary);">You are securing a stake in the future, a self-contained world designed for indefinite survival and prosperity. This is wealth made permanent, a legacy immune to the erosions of time and fortune. This is not real estate; it is the birth of a new asset class: 'civilizational infrastructure.'</p>
+                    <div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
+                        <div class="content-card p-8 scroll-fade">
+                            <h3 class="text-3xl font-serif font-bold animated-gold-text mb-6 text-center">Unit Breakdown</h3>
+                            <div class="chart-container" style="height: 450px;"><canvas id="unitsChart"></canvas></div>
+                        </div>
+                        <div class="content-card p-8 scroll-fade flex flex-col justify-center" style="transition-delay: 200ms;">
+                            <h3 class="text-3xl font-serif font-bold animated-gold-text mb-10 text-center">Population Capacity</h3>
+                            <div class="space-y-10 text-center">
+                                <div><p class="text-7xl font-bold animated-gold-text">~15,000</p><p class="text-xl" style="color: var(--text-secondary);">Permanent Residents</p></div>
+                                <div><p class="text-7xl font-bold animated-gold-text">70,000+</p><p class="text-xl" style="color: var(--text-secondary);">Peak Daily Population</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+             
+                 <section id="financials" class="content-section p-8 sm:p-12 md:p-24">
+                        <h2 class="text-6xl font-bold animated-gold-text mb-8 scroll-fade font-serif">The Economic Mandate</h2>
+                        <p class="text-xl mb-12 max-w-5xl scroll-fade leading-relaxed" style="color: var(--text-primary);">The Tree of Life does not participate in the global economy; it is a global economy. It is a self-sustaining ecosystem where wealth is not merely stored, but perpetually generated. Its returns are measured in dynastic wealth, not quarterly earnings. The timeline is not a projection; it is a declaration of intent.</p>
+                    <div class="grid grid-cols-1 gap-12">
+                        <div class="content-card p-8 scroll-fade">
+                            <h3 class="text-3xl font-serif font-bold animated-gold-text mb-6 text-center">Projected Revenue Streams (First Decade)</h3>
+                            <div class="chart-container" style="height: 450px;"><canvas id="financialsChart"></canvas></div>
+                        </div>
+                        <div class="content-card p-8 scroll-fade" style="transition-delay: 200ms;">
+                            <h3 class="text-3xl font-serif font-bold animated-gold-text mb-6 text-center">Project Development Timeline</h3>
+                            <div class="chart-container" style="height: 450px;"><canvas id="timelineChart"></canvas></div>
+                        </div>
+                    </div>
+                </section>
+                
+                <section id="location" class="content-section p-8 sm:p-12 md:p-24">
+                    <h2 class="text-6xl font-bold animated-gold-text mb-8 scroll-fade font-serif">The Global Search</h2>
+                    <p class="text-xl mb-12 max-w-5xl scroll-fade" style="color: var(--text-primary);">A structure of this magnitude is not placed; it is planted. Its roots must draw from a land that offers geopolitical stability, sovereign support, and logistical supremacy. We are not merely selecting a site; we are identifying the foundational ground for the next chapter of human history. Your voice will help shape this monumental decision.</p>
+                    <div id="location-grid" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
+                        </div>
+                </section>
+
+                <section id="partnership" class="content-section p-8 sm:p-12 md:p-24">
+                    <h2 class="text-6xl font-bold animated-gold-text mb-8 scroll-fade font-serif">The Final Conclave</h2>
+                    <p class="text-xl mb-12 max-w-5xl scroll-fade leading-relaxed" style="color: var(--text-primary);">The architects of the next era are being chosen. We are not seeking partners; we are identifying pillars. This is the final, discreet opportunity to establish your position among the founders of this new world. We are not accepting applications. We are assessing worth.</p>
+                    <div class="content-card p-8 md:p-12 max-w-4xl mx-auto scroll-fade mt-16">
+                        <h3 class="text-4xl font-serif font-bold animated-gold-text mb-8 text-center">State Your Claim</h3>
+                        <form id="interest-form" class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <input type="text" name="name" placeholder="Full Name / Organization Name" class="form-input" required>
+                                <input type="email" name="email" placeholder="Official Email Address" class="form-input" required>
+                            </div>
+                            <select name="interest" class="form-input" required>
+                                <option value="" disabled selected>Area of Interest...</option>
+                                <option value="investment">Capital Investment</option>
+                                <option value="development">Development Partnership</option>
+                                <option value="government">Governmental Collaboration</option>
+                                <option value="technology">Technology Partnership</option>
+                            </select>
+                            <textarea name="message" placeholder="State your claim. Justify your place." class="form-input" rows="4" required></textarea>
+                            <button type="submit" class="btn-gold w-full py-4 rounded-sm text-lg mt-4">Submit for Final Review</button>
+                        </form>
+                        <div id="form-success-message" class="text-center" style="display: none;">
+                            <h3 class="text-4xl font-serif font-bold animated-gold-text mb-4">Credentials Received</h3>
+                            <p style="color: var(--text-secondary);">We are reviewing submissions from global leaders. If your profile aligns with the project's requirements, our acquisitions council will make contact.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+         
+            <footer class="flex-shrink-0 px-8 sm:px-12 md:px-24 py-4" style="border-top: 1px solid var(--border-gray)">
+                 <p class="text-center text-sm" style="color: var(--text-secondary);">© 2025 Amada Realty. All Rights Reserved.</p>
+                 <p class="text-center text-xs mt-2" style="color: var(--text-secondary); opacity: 0.7;">STRICTLY CONFIDENTIAL. For the eyes of the designated recipient only. The information contained herein is proprietary. Unauthorized distribution will be prosecuted to the fullest extent of international law.</p>
+                 <div class="text-center mt-4">
+                     <button id="download-pdf" class="btn-gold py-2 px-4 rounded text-sm">Download as PDF</button>
+                 </div>
+            </footer>
+        </main>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const contentSections = document.querySelectorAll('.content-section');
+            let charts = {};
+            const platformData = [
+                 { id: "P15", name: "Billionaires’ Platform", details: "42 Rotating Villas (2,000–4,000 m² each), private golf course, botanical park, and climate control simulating four seasons.", image: "https://images.pexels.com/photos/2104152/pexels-photo-2104152.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" },
+                { id: "P14", name: "Waterfront / Beach Deck", details: "Features a central lagoon with over-water suites, a sandy inner beach ring, and exclusive beachside retail and dining.", image: "https://images.pexels.com/photos/1483053/pexels-photo-1483053.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" },
+                { id: "P13", name: "Entertainment / Hospitality", details: "The social hub, containing world-class nightclubs, luxury hotels, concert halls, and international conference suites.", image: "https://images.pexels.com/photos/271618/pexels-photo-271618.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" },
+                { id: "P12", name: "Corporate Offices", details: "Premium Grade-A, large-plate office spaces designed for global headquarters and major financial institutions.", image: "https://images.pexels.com/photos/260689/pexels-photo-260689.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" },
+                { id: "P11", name: "Corporate Offices", details: "Additional premium office spaces, fostering a vertical business district with unparalleled amenities.", image: "https://images.pexels.com/photos/260689/pexels-photo-260689.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" },
+                { id: "P10", name: "Mansions & Duplexes", details: "A residential neighborhood of approximately 246 low-rise luxury mansions and duplex homes.", image: "https://images.pexels.com/photos/259588/pexels-photo-259588.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" },
+                { id: "P09", name: "Mansions & Duplexes", details: "A continuation of the low-rise luxury residences, with approximately 246 homes and community gardens.", image: "https://images.pexels.com/photos/259588/pexels-photo-259588.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" },
+                { id: "P08", name: "Education Campus", details: "A comprehensive K-12 campus, including a compact university, library, research labs, and dormitories for ~800 students.", image: "https://images.pexels.com/photos/159711/books-bookstore-book-reading-159711.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" },
+                { id: "P07", name: "Neighborhood Residential", details: "A dense, vibrant community with approximately 885 mid-rise apartments and local amenities.", image: "https://images.pexels.com/photos/276724/pexels-photo-276724.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" },
+                { id: "P06", name: "Neighborhood Residential", details: "A second high-density residential platform with approximately 885 apartments, parks, and retail.", image: "https://images.pexels.com/photos/276724/pexels-photo-276724.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" },
+                { id: "P05", name: "Mall & Medical/Wellness", details: "Home to a flagship galleria, a state-of-the-art hospital, a wellness/spa complex, and an emergency helipad link.", image: "https://images.pexels.com/photos/40568/medical-appointment-doctor-healthcare-40568.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" },
+                { id: "P04", name: "Offices / Innovation Park", details: "Focuses on R&D, technology labs, and secure edge-data clusters for residents and corporate tenants.", image: "https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" },
+                { id: "P03", name: "Parks & Recreation", details: "A full-scale park in the sky, featuring a 1 km jogging loop, sports courts, water features, and picnic lawns.", image: "https://images.pexels.com/photos/1173651/pexels-photo-1173651.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" },
+                { id: "P02", name: "Mixed Residential + Logistics", details: "Contains ~630 homes, staff housing, and the primary logistics hub for the upper platforms.", image: "https://images.pexels.com/photos/1034662/pexels-photo-1034662.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" },
+                { id: "P01", name: "Ground Interface", details: "The main entrance, featuring car parks, grand plazas, a private marina, and cultural pavilions. Connects to all underground systems.", image: "https://images.pexels.com/photos/1649691/pexels-photo-1649691.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" }
+            ];
+            
+            const locationData = [
+                { id: 'saudi', name: 'NEOM, Saudi Arabia', votes: 1103, pros: ['Unprecedented government backing', 'Vast, undeveloped land', 'Special economic zone status'], cons: ['Extreme climate conditions', 'Emerging infrastructure network'] },
+                { id: 'usa', name: 'Nevada, USA', votes: 874, pros: ['Stable regulatory environment', 'Access to top-tier tech talent', 'Logistical and supply chain powerhouse'], cons: ['Complex permitting processes', 'High land acquisition costs'] },
+                { id: 'dubai', name: 'Dubai, UAE', votes: 1251, pros: ['Global hub for commerce & travel', 'Proven record of mega-projects', 'Favorable tax and business laws'], cons: ['High population density', 'Geopolitical complexities in region'] },
+                { id: 'tokyo', name: 'Tokyo Bay, Japan', votes: 622, pros: ['Pinnacle of engineering & technology', 'Extremely high-skilled workforce', 'Global financial center'], cons: ['Significant seismic risk', 'Extreme land reclamation costs'] },
+                { id: 'switzerland', name: 'The Alps, Switzerland', votes: 958, pros: ['Unmatched security & neutrality', 'Political and economic stability', 'Natural defensive terrain'], cons: ['Challenging construction logistics', 'Strict environmental regulations'] },
+                { id: 'singapore', name: 'Singapore', votes: 789, pros: ['Hyper-efficient, stable governance', 'Strategic global trade nexus', 'Highly secure and controlled environment'], cons: ['Severe land scarcity', 'Highest construction costs globally'] }
+            ];
+         
+            // --- THEME SWITCHER LOGIC ---
+            const themeSwitcher = document.getElementById('theme-switcher');
+            const themeNameSpan = document.getElementById('theme-name');
+            const themes = [
+                { name: 'bronze', displayName: 'Bronze & Emerald' },
+                { name: 'white-black', displayName: 'White & Luxury Black' },
+                { name: 'rosegold', displayName: 'Rose Gold & Pearl' },
+                { name: 'crystal-white', displayName: 'Crystal White & Bronze' }
+            ];
+            let currentThemeIndex = 0;
+            function applyTheme(themeName) {
+                const theme = themes.find(t => t.name === themeName);
+                if (!theme) return;
+             
+                currentThemeIndex = themes.findIndex(t => t.name === themeName);
+                document.body.dataset.theme = theme.name;
+                if (themeNameSpan) {
+                    themeNameSpan.textContent = theme.displayName;
+                }
+                localStorage.setItem('selectedTheme', theme.name);
+                // Redraw charts with new theme colors after a short delay for CSS vars to apply
+                setTimeout(() => {
+                    const activeSectionId = document.querySelector('.content-section.active')?.id;
+                    if (activeSectionId === 'ark') createUnitsChart();
+                    if (activeSectionId === 'financials') {
+                        createFinancialsChart();
+                        createTimelineChart();
+                    }
+                }, 50);
+            }
+            const savedTheme = localStorage.getItem('selectedTheme') || 'bronze';
+            applyTheme(savedTheme);
+            themeSwitcher.addEventListener('click', () => {
+                currentThemeIndex = (currentThemeIndex + 1) % themes.length;
+                const newTheme = themes[currentThemeIndex];
+                applyTheme(newTheme.name);
+            });
+            
+            // --- PLATFORM EXPLORER LOGIC ---
+            function initPlatformExplorer() {
+                const listContainer = document.getElementById('platform-explorer-list');
+                if (!listContainer || listContainer.children.length > 0) return;
+                platformData.forEach((platform, index) => {
+                    const item = document.createElement('div');
+                    item.className = 'platform-item p-4 rounded-sm';
+                    item.dataset.index = index;
+                    item.innerHTML = `<h4 class="font-bold text-lg font-serif">${platform.id}</h4><p class="text-sm">${platform.name}</p>`;
+                    if (index === 0) item.classList.add('active');
+                    listContainer.appendChild(item);
+                });
+             
+                updatePlatformDetails(0);
+                listContainer.addEventListener('click', e => {
+                    const targetItem = e.target.closest('.platform-item');
+                    if (targetItem) {
+                        listContainer.querySelectorAll('.platform-item').forEach(el => el.classList.remove('active'));
+                        targetItem.classList.add('active');
+                        updatePlatformDetails(targetItem.dataset.index);
+                    }
+                });
+            }
+            function updatePlatformDetails(index) {
+                const detailsContainer = document.getElementById('platform-details');
+                const platform = platformData[index];
+                detailsContainer.style.opacity = 0;
+                setTimeout(() => {
+                    detailsContainer.innerHTML = `
+                        <h3 class="text-4xl font-serif font-bold animated-gold-text mb-4">${platform.id}: ${platform.name}</h3>
+                        <p class="text-lg leading-relaxed mb-4" style="color: var(--text-secondary);">${platform.details}</p>
+                        <div class="image-container"><img src="${platform.image}" class="w-full h-auto rounded-md object-cover" alt="${platform.name}"></div>
+                    `;
+                    detailsContainer.style.opacity = 1;
+                }, 200);
+            }
+            
+            // --- LOCATION VOTING LOGIC ---
+            function initLocationVoter() {
+                const container = document.getElementById('location-grid');
+                if (!container || container.children.length > 0) return; // Already initialized
+
+                const userHasVoted = localStorage.getItem('treeOfLifeVoted') === 'true';
+
+                let cardHTML = '';
+                locationData.forEach((loc, index) => {
+                    cardHTML += `
+                        <div class="content-card p-6 flex flex-col scroll-fade" style="transition-delay: ${index * 100}ms;">
+                            <h3 class="text-2xl font-serif font-bold animated-gold-text">${loc.name}</h3>
+                            <div class="my-4 text-sm flex-grow">
+                                <p class="font-bold" style="color: var(--gold);">Pros:</p>
+                                <ul class="list-disc list-inside" style="color: var(--text-secondary);">${loc.pros.map(p => `<li>${p}</li>`).join('')}</ul>
+                                <p class="font-bold mt-3" style="color: var(--pale-gold);">Cons:</p>
+                                <ul class="list-disc list-inside" style="color: var(--text-secondary);">${loc.cons.map(c => `<li>${c}</li>`).join('')}</ul>
+                            </div>
+                            <div class="mt-auto">
+                                <div class="flex justify-between items-center mb-2 text-sm">
+                                    <span style="color: var(--text-secondary);">Consensus:</span>
+                                    <span class="font-bold" id="votes-${loc.id}">${loc.votes.toLocaleString()} Votes</span>
+                                </div>
+                                <div class="vote-bar-container"><div id="bar-${loc.id}" class="vote-bar"></div></div>
+                                <button data-id="${loc.id}" class="vote-button btn-gold w-full py-2 rounded-sm text-sm mt-4" ${userHasVoted ? 'disabled' : ''}>
+                                    ${userHasVoted ? 'Vote Recorded' : 'Cast Vote'}
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+                container.innerHTML = cardHTML;
+
+                container.addEventListener('click', function(e) {
+                    if (e.target.classList.contains('vote-button') && !e.target.disabled) {
+                        handleVote(e.target.dataset.id);
+                    }
+                });
+
+                updateVoteDisplay();
+            }
+
+            function handleVote(locationId) {
+                const userHasVoted = localStorage.getItem('treeOfLifeVoted') === 'true';
+                if (userHasVoted) return;
+
+                const location = locationData.find(loc => loc.id === locationId);
+                if (location) {
+                    location.votes++;
+                }
+
+                localStorage.setItem('treeOfLifeVoted', 'true');
+                
+                document.querySelectorAll('.vote-button').forEach(btn => {
+                    btn.disabled = true;
+                    btn.textContent = 'Vote Recorded';
+                });
+
+                updateVoteDisplay();
+            }
+
+            function updateVoteDisplay() {
+                const totalVotes = locationData.reduce((sum, loc) => sum + loc.votes, 0);
+
+                locationData.forEach(loc => {
+                    const voteEl = document.getElementById(`votes-${loc.id}`);
+                    const barEl = document.getElementById(`bar-${loc.id}`);
+                    if (voteEl && barEl) {
+                        const percentage = totalVotes > 0 ? (loc.votes / totalVotes) * 100 : 0;
+                        voteEl.textContent = `${loc.votes.toLocaleString()} Votes`;
+                        barEl.style.width = `${percentage}%`;
+                    }
+                });
+            }
+
+            // --- NAVIGATION AND MAIN CONTROL LOGIC ---
+            function navigateTo(hash) {
+                const targetHash = (hash && document.querySelector(hash)) ? hash : '#code';
+                contentSections.forEach(section => section.classList.remove('active'));
+                navLinks.forEach(link => link.classList.remove('active'));
+                const targetSection = document.querySelector(targetHash);
+                if (targetSection) targetSection.classList.add('active');
+             
+                const targetLink = document.querySelector(`.nav-link[href="${targetHash}"]`);
+                if(targetLink) targetLink.classList.add('active');
+                
+                // Initialize modules on demand
+                if (targetHash === '#blueprint') initPlatformExplorer();
+                if (targetHash === '#ark' && !charts.units) createUnitsChart();
+                if (targetHash === '#financials') {
+                    if (!charts.financials) createFinancialsChart();
+                    if (!charts.timeline) createTimelineChart();
+                }
+                if (targetHash === '#location') initLocationVoter();
+             
+                if (targetSection) {
+                    targetSection.querySelectorAll('.scroll-fade').forEach(el => el.classList.remove('visible'));
+                    setTimeout(() => {
+                        targetSection.querySelectorAll('.scroll-fade').forEach((el, index) => {
+                           setTimeout(() => el.classList.add('visible'), index * 100);
+                        });
+                    }, 100);
+                }
+            }
+            document.getElementById('navigation').addEventListener('click', function(e) {
+                const link = e.target.closest('a');
+                if (link && link.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    window.location.hash = link.getAttribute('href');
+                }
+            });
+            window.addEventListener('hashchange', () => navigateTo(window.location.hash));
+            navigateTo(window.location.hash || '#code');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.scroll-fade').forEach(el => observer.observe(el));
+         
+            document.getElementById('interest-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const form = e.target;
+                const successMessage = document.getElementById('form-success-message');
+                form.style.display = 'none';
+                successMessage.style.display = 'block';
+                setTimeout(() => { successMessage.classList.add('visible'); }, 10);
+            });
+
+            // --- CHART CREATION LOGIC ---
+            function getThemeColors() {
+                const style = getComputedStyle(document.body);
+                return {
+                    gold: style.getPropertyValue('--gold').trim(),
+                    paleGold: style.getPropertyValue('--pale-gold').trim(),
+                    darkGold: style.getPropertyValue('--dark-gold').trim(),
+                    textPrimary: style.getPropertyValue('--text-primary').trim(),
+                    textSecondary: style.getPropertyValue('--text-secondary').trim(),
+                    cardBg: style.getPropertyValue('--card-bg').trim(),
+                    borderGray: style.getPropertyValue('--border-gray').trim()
+                };
+            }
+            function createUnitsChart() {
+                if(charts.units) charts.units.destroy();
+                const ctx = document.getElementById('unitsChart').getContext('2d');
+                const colors = getThemeColors();
+             
+                charts.units = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Platform Homes', 'Core Apartments', 'Core Offices', 'Hotel Rooms', 'Villas & Skyline'],
+                        datasets: [{
+                            data: [2934, 1107, 369, 369, 84],
+                            backgroundColor: [colors.gold, colors.darkGold, colors.paleGold, colors.textSecondary, colors.textPrimary],
+                            borderColor: colors.cardBg,
+                            borderWidth: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '60%',
+                        plugins: {
+                            legend: { position: 'right', labels: { color: colors.textPrimary, font: { size: 16 } } },
+                            title: { display: false }
+                        }
+                    }
+                });
+            }
+          
+            function createFinancialsChart() {
+                if (charts.financials) charts.financials.destroy();
+                const ctx = document.getElementById('financialsChart').getContext('2d');
+                const colors = getThemeColors();
+                charts.financials = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Residential Sales', 'Commercial Lease', 'Hospitality & Events', 'Tech & Data Services', 'Global Brand Licensing'],
+                        datasets: [{
+                            label: 'Revenue (in Billions USD)',
+                            data: [60, 25, 15, 10, 8],
+                            backgroundColor: colors.gold,
+                            borderColor: colors.darkGold,
+                            borderWidth: 1,
+                            borderRadius: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                grid: { color: 'rgba(224, 224, 224, 0.1)' },
+                                ticks: { font: { size: 14 }, color: colors.textSecondary }
+                            },
+                            x: {
+                                grid: { display: false },
+                                ticks: { font: { size: 14 }, color: colors.textSecondary }
+                            }
+                        },
+                        plugins: {
+                            legend: { display: false },
+                            title: { display: false }
+                        }
+                    }
+                });
+            }
+            function createTimelineChart() {
+                if (charts.timeline) charts.timeline.destroy();
+                const ctx = document.getElementById('timelineChart').getContext('2d');
+                const colors = getThemeColors();
+                charts.timeline = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: [
+                            'Phase V: Global Landmark Inauguration',
+                            'Phase IV: Habitation & Systems Online',
+                            'Phase III: Superstructure & Platform Assembly',
+                            'Phase II: Foundational & Substructure Work',
+                            'Phase I: Consortium Finalization & Site Acquisition'
+                        ],
+                        datasets: [{
+                            label: 'Project Timeline',
+                            data: [
+                                [2033, 2034],
+                                [2032, 2033],
+                                [2028, 2032],
+                                [2026, 2028],
+                                [2025, 2026]
+                            ],
+                            backgroundColor: colors.darkGold,
+                            borderColor: colors.gold,
+                            borderWidth: 1,
+                            borderRadius: 4,
+                            borderSkipped: false,
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                             x: {
+                                min: 2025,
+                                max: 2035,
+                                grid: { color: 'rgba(224, 224, 224, 0.1)' },
+                                ticks: { stepSize: 1, font: { size: 14 }, color: colors.textSecondary }
+                            },
+                             y: {
+                                grid: { display: false },
+                                ticks: { font: { size: 14 }, color: colors.textSecondary }
+                            }
+                        },
+                        plugins: {
+                            legend: { display: false },
+                            title: { display: false },
+                             tooltip: {
+                                 callbacks: {
+                                     label: function(context) {
+                                         const v = context.raw;
+                                         return `Duration: ${v[0]} - ${v[1]}`;
+                                     }
+                                 }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // --- ANIMATED BACKGROUND & PRELOADER LOGIC ---
+            const canvas = document.getElementById('stars-canvas');
+            const ctx = canvas.getContext('2d');
+            let stars = [];
+            function initStars() {
+                stars = [];
+                for (let i = 0; i < 200; i++) {
+                    stars.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        radius: Math.random() * 1.5 + 0.5,
+                        blinkSpeed: Math.random() * 0.02 + 0.01,
+                        phase: Math.random() * Math.PI * 2
+                    });
+                }
+            }
+            function animate(){
+              ctx.clearRect(0, 0, canvas.width, canvas.height);
+              for (const star of stars){
+                const opacity = 0.45 + 0.55 * Math.sin(star.phase);
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.radius, 0, Math.PI*2);
+                ctx.fillStyle = `rgba(255,255,255,${opacity})`;
+                ctx.fill();
+                star.phase += star.blinkSpeed;
+              }
+              requestAnimationFrame(animate);
+            }
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                initStars();
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+            animate();
+        });
+
+        window.addEventListener('load', function() {
+            const preloader = document.getElementById('preloader');
+            preloader.style.opacity = '0';
+            setTimeout(() => { preloader.style.display = 'none'; }, 500);
+        });
+
+        document.getElementById('download-pdf').addEventListener('click', function() {
+            const element = document.body;
+            const opt = {
+                margin: 0.5,
+                filename: 'Tree_of_Life_Prospectus.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true },
+                jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+            };
+            html2pdf().set(opt).from(element).save();
+        });
+    </script>
+</body>
+</html>
